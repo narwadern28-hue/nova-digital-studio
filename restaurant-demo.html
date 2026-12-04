@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAISON | The Art of Dining</title>
+    <meta name="description" content="Discover exceptional dining at MAISON. Explore our menu and make a reservation.">
+    <style>
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+:root {
+    --black: #12110e;
+    --cream: #f5f0e7;
+    --gold: #c8a66a;
+    --muted: #aaa397;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #12110e;
+    padding: 24px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #393329;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    letter-spacing: 4px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.nav-btn {
+    border: 1px solid var(--gold);
+    padding: 12px 20px;
+    color: var(--gold);
+    font-size: 12px;
+}
+
+#menu-toggle {
+    display: none;
+    background: none;
+    color: var(--gold);
+    border: none;
+    font-size: 25px;
+}
+
+.hero {
+    min-height: 85vh;
+    padding: 100px 10%;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg, rgba(10,10,8,.95), rgba(10,10,8,.25)),
+        url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600')
+        center/cover;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 10px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(55px, 8vw, 90px);
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.hero h1 span,
+section h2 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.hero-content > p:not(.eyebrow) {
+    color: #ddd5c7;
+    line-height: 1.9;
+    margin: 25px 0 35px;
+    font-size: 14px;
+}
+
+.gold-btn {
+    display: inline-block;
+    padding: 16px 25px;
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.gold-btn:hover {
+    background: var(--cream);
+    transform: translateY(-4px);
+}
+
+.story,
+.menu-section,
+.booking,
+.contact {
+    padding: 100px 9%;
+    text-align: center;
+}
+
+section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 5vw, 55px);
+    font-weight: 400;
+    margin-bottom: 25px;
+}
+
+.story > p:last-child {
+    max-width: 600px;
+    margin: auto;
+    color: var(--muted);
+    line-height: 2;
+}
+
+.menu-section {
+    background: #1c1a15;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 45px;
+}
+
+.dish {
+    text-align: left;
+    border: 1px solid #49402f;
+    padding-bottom: 25px;
+    transition: .3s;
+}
+
+.dish:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+}
+
+.dish-image {
+    height: 220px;
+    background-size: cover;
+    background-position: center;
+}
+
+.dish-one {
+    background-image: url('https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=700');
+}
+
+.dish-two {
+    background-image: url('https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=700');
+}
+
+.dish-three {
+    background-image: url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700');
+}
+
+.dish h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    margin: 20px;
+}
+
+.dish p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0 20px 15px;
+}
+
+.dish span {
+    color: var(--gold);
+    margin-left: 20px;
+}
+
+.booking {
+    background: #17150f;
+}
+
+form {
+    max-width: 500px;
+    margin: 35px auto;
+    display: grid;
+    gap: 15px;
+}
+
+input, select {
+    padding: 16px;
+    background: #242119;
+    border: 1px solid #514633;
+    color: var(--cream);
+    font: inherit;
+    width: 100%;
+}
+
+form button {
+    font: inherit;
+}
+
+#booking-message {
+    color: var(--gold);
+    margin-top: 15px;
+}
+
+.contact p:not(.eyebrow) {
+    color: var(--muted);
+    margin: 12px;
+}
+
+footer {
+    padding: 35px 8%;
+    text-align: center;
+    border-top: 1px solid #393329;
+}
+
+footer h2 {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+@media(max-width: 700px) {
+    .navbar {
+        padding: 20px 6%;
+    }
+
+    #menu-toggle {
+        display: block;
+    }
+
+    .navbar nav {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: #12110e;
+        flex-direction: column;
+    }
+
+    .navbar nav.active {
+        display: flex;
+    }
+
+    .nav-btn {
+        display: none;
+    }
+
+    .hero {
+        min-height: 75vh;
+        padding: 80px 7%;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .story, .menu-section, .booking, .contact {
+        padding: 75px 7%;
+    }
+}
+</style>
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="#home" class="logo">MAISON<span>.</span></a>
+
+        <nav id="nav">
+            <a href="#home">Home</a>
+            <a href="#story">Our Story</a>
+            <a href="#menu">Menu</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <a href="#booking" class="nav-btn">Book a Table</a>
+        <button id="menu-toggle" aria-label="Toggle navigation">☰</button>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="eyebrow">AN EXPERIENCE BEYOND DINING</p>
+                <h1>The Art of<br><span>Fine Dining.</span></h1>
+                <p>Exceptional flavours. Thoughtful moments. 
+                An unforgettable experience.</p>
+                <a href="#booking" class="gold-btn">Reserve Your Table ↗</a>
+            </div>
+        </section>
+
+        <section class="story" id="story">
+            <p class="eyebrow">OUR PHILOSOPHY</p>
+            <h2>Where passion meets <span>perfection.</span></h2>
+            <p>At MAISON, every dish tells a story.
+            We bring together seasonal ingredients,
+            creative craftsmanship and warm hospitality.</p>
+        </section>
+
+        <section class="menu-section" id="menu">
+            <p class="eyebrow">A TASTE OF MAISON</p>
+            <h2>Our Signature Menu</h2>
+
+            <div class="menu-grid">
+                <article class="dish">
+                    <div class="dish-image dish-one"></div>
+                    <h3>Truffle Pasta</h3>
+                    <p>Handmade pasta, parmesan and truffle.</p>
+                    <span>£18</span>
+                </article>
+
+                <article class="dish">
+                    <div class="dish-image dish-two"></div>
+                    <h3>Garden Selection</h3>
+                    <p>Seasonal vegetables and fresh herbs.</p>
+                    <span>£14</span>
+                </article>
+
+                <article class="dish">
+                    <div class="dish-image dish-three"></div>
+                    <h3>Chocolate Creation</h3>
+                    <p>Rich chocolate with a delicate finish.</p>
+                    <span>£9</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="booking" id="booking">
+            <p class="eyebrow">YOUR TABLE AWAITS</p>
+            <h2>Make a Reservation</h2>
+
+            <form id="booking-form">
+                <input type="text" placeholder="Your name" required>
+                <input type="email" placeholder="Email address" required>
+                <input type="date" id="booking-date" required>
+                <select required>
+                    <option value="">Number of guests</option>
+                    <option>1 Guest</option>
+                    <option>2 Guests</option>
+                    <option>3 Guests</option>
+                    <option>4 Guests</option>
+                    <option>5+ Guests</option>
+                </select>
+                <button class="gold-btn" type="submit">
+                    Request Reservation
+                </button>
+            </form>
+
+            <p id="booking-message"></p>
+        </section>
+
+        <section class="contact" id="contact">
+            <p class="eyebrow">VISIT MAISON</p>
+            <h2>An evening worth remembering.</h2>
+            <p>London, United Kingdom</p>
+            <p>hello@maison.example</p>
+        </section>
+    </main>
+
+    <footer>
+        <h2>MAISON.</h2>
+        <p>© 2026 MAISON Restaurant. Demonstration website.</p>
+    </footer>
+
+<script>
+const menuToggle = document.getElementById("menu-toggle");
+const nav = document.getElementById("nav");
+
+menuToggle.addEventListener("click", () => {
+    nav.classList.toggle("active");
+});
+
+document.querySelectorAll("#nav a").forEach(link => {
+    link.addEventListener("click", () => {
+        nav.classList.remove("active");
+    });
+});
+
+const dateInput = document.getElementById("booking-date");
+
+const today = new Date().toISOString().split("T")[0];
+dateInput.min = today;
+
+const bookingForm = document.getElementById("booking-form");
+const bookingMessage = document.getElementById("booking-message");
+
+bookingForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    bookingMessage.textContent =
+        "Thank you! Your demo reservation request has been received.";
+
+    bookingForm.reset();
+    dateInput.min = today;
+});
+</script></body>
+</html>

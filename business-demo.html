@@ -1,0 +1,545 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELITE PROPERTY CARE | Property Maintenance</title>
+<meta name="description" content="Professional property maintenance and care services.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap');
+
+:root {
+    --black:#171916;
+    --cream:#f6f4ee;
+    --gold:#c6a36b;
+    --grey:#777970;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body {
+    background:var(--cream);
+    color:var(--black);
+    font-family:'DM Sans',sans-serif;
+}
+
+a {
+    text-decoration:none;
+    color:inherit;
+}
+
+header {
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:var(--black);
+    color:white;
+    padding:22px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo {
+    font-family:'Playfair Display',serif;
+    font-size:23px;
+    letter-spacing:2px;
+}
+
+.logo span {
+    color:var(--gold);
+}
+
+nav {
+    display:flex;
+    gap:25px;
+}
+
+nav a {
+    font-size:12px;
+    color:#ddd;
+}
+
+nav a:hover {
+    color:var(--gold);
+}
+
+.menu {
+    display:none;
+    background:none;
+    border:0;
+    color:white;
+    font-size:25px;
+}
+
+.hero {
+    min-height:570px;
+    display:flex;
+    align-items:center;
+    padding:90px 9%;
+    color:white;
+    background:
+    linear-gradient(90deg,rgba(15,18,15,.9),rgba(15,18,15,.25)),
+    url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c');
+    background-size:cover;
+    background-position:center;
+}
+
+.hero-content {
+    max-width:620px;
+}
+
+.eyebrow {
+    color:var(--gold);
+    font-size:11px;
+    letter-spacing:4px;
+    margin-bottom:25px;
+}
+
+h1,h2,h3 {
+    font-family:'Playfair Display',serif;
+    font-weight:400;
+}
+
+h1 {
+    font-size:clamp(45px,7vw,76px);
+    line-height:1.12;
+}
+
+h1 span,h2 span {
+    color:var(--gold);
+    font-style:italic;
+}
+
+.hero p.description {
+    max-width:480px;
+    color:#ddd;
+    line-height:1.9;
+    margin:25px 0 35px;
+    font-size:14px;
+}
+
+.button {
+    display:inline-block;
+    background:var(--gold);
+    color:var(--black);
+    padding:16px 25px;
+    font-size:12px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.button:hover {
+    background:white;
+    transform:translateY(-4px);
+}
+
+section {
+    padding:90px 9%;
+}
+
+.heading {
+    max-width:650px;
+    margin-bottom:45px;
+}
+
+.heading h2 {
+    font-size:clamp(35px,5vw,55px);
+    line-height:1.2;
+}
+
+.heading p {
+    color:var(--grey);
+    font-size:14px;
+    line-height:1.9;
+    margin-top:20px;
+}
+
+.services {
+    background:white;
+}
+
+.service-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.service {
+    padding:32px;
+    border:1px solid #e6e2d9;
+    transition:.3s;
+}
+
+.service:hover {
+    transform:translateY(-7px);
+    border-color:var(--gold);
+}
+
+.service span {
+    color:var(--gold);
+    font-size:12px;
+}
+
+.service h3 {
+    font-size:25px;
+    margin:22px 0 12px;
+}
+
+.service p {
+    color:var(--grey);
+    font-size:13px;
+    line-height:1.8;
+}
+
+.about-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+}
+
+.about-image {
+    min-height:390px;
+    background:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c');
+    background-size:cover;
+    background-position:center;
+}
+
+.about-text p {
+    color:var(--grey);
+    line-height:2;
+    font-size:14px;
+    margin:22px 0;
+}
+
+.projects {
+    background:var(--black);
+    color:white;
+}
+
+.project-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.project {
+    height:260px;
+    background-size:cover;
+    background-position:center;
+    position:relative;
+    display:flex;
+    align-items:end;
+    padding:22px;
+}
+
+.project:nth-child(1) {
+    background-image:url('https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea');
+}
+
+.project:nth-child(2) {
+    background-image:url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d');
+}
+
+.project:nth-child(3) {
+    background-image:url('https://images.unsplash.com/photo-1600573472591-ee6b68d14c68');
+}
+
+.project h3 {
+    font-size:23px;
+    text-shadow:0 2px 8px #000;
+}
+
+.testimonials {
+    text-align:center;
+    background:#eae6dc;
+}
+
+.quote {
+    max-width:700px;
+    margin:auto;
+    font-family:'Playfair Display',serif;
+    font-size:clamp(22px,4vw,34px);
+    line-height:1.6;
+}
+
+.quote-author {
+    color:var(--grey);
+    margin-top:25px;
+    font-size:12px;
+}
+
+.contact {
+    background:var(--black);
+    color:white;
+    text-align:center;
+}
+
+.contact p {
+    color:#aaa;
+    margin:20px auto 30px;
+    max-width:500px;
+    line-height:1.8;
+    font-size:14px;
+}
+
+form {
+    max-width:550px;
+    margin:35px auto 0;
+    display:grid;
+    gap:14px;
+}
+
+input,textarea,select {
+    width:100%;
+    padding:16px;
+    border:1px solid #48483f;
+    background:#22241f;
+    color:white;
+    font:inherit;
+    font-size:13px;
+    border-radius:0;
+}
+
+textarea {
+    min-height:110px;
+    resize:vertical;
+}
+
+form button {
+    cursor:pointer;
+    border:0;
+    font:inherit;
+}
+
+#message {
+    color:var(--gold);
+    font-size:13px;
+}
+
+footer {
+    background:#10120f;
+    color:#aaa;
+    padding:30px 8%;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:15px;
+    font-size:11px;
+}
+
+@media(max-width:750px) {
+    header {
+        padding:18px 6%;
+        flex-wrap:wrap;
+    }
+
+    .menu {
+        display:block;
+    }
+
+    nav {
+        display:none;
+        width:100%;
+        flex-direction:column;
+        padding-top:20px;
+    }
+
+    nav.active {
+        display:flex;
+    }
+
+    .hero {
+        min-height:550px;
+        padding:75px 7%;
+    }
+
+    section {
+        padding:70px 7%;
+    }
+
+    .service-grid,
+    .project-grid,
+    .about-grid {
+        grid-template-columns:1fr;
+    }
+
+    .about-image {
+        min-height:280px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="#home" class="logo">ELITE <span>PROPERTY CARE</span></a>
+
+    <nav id="navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Our Work</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="menu" id="menu">☰</button>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="eyebrow">PROPERTY CARE · UK</p>
+        <h1>Excellence in<br><span>Every Detail.</span></h1>
+        <p class="description">
+            Professional property maintenance and care,
+            delivered with attention to detail and a
+            commitment to quality.
+        </p>
+        <a href="#contact" class="button">REQUEST AN ENQUIRY ↗</a>
+    </div>
+</section>
+
+<section id="about">
+    <div class="about-grid">
+        <div class="about-image"></div>
+
+        <div class="about-text">
+            <p class="eyebrow">01 / ABOUT US</p>
+            <h2>Taking care of<br><span>what matters.</span></h2>
+            <p>
+                ELITE PROPERTY CARE is a fictional property
+                maintenance company created as a website
+                demonstration by NOVA Digital Studio.
+                Our concept focuses on dependable service,
+                thoughtful workmanship and professional care.
+            </p>
+            <a href="#services" class="button">DISCOVER OUR SERVICES</a>
+        </div>
+    </div>
+</section>
+
+<section class="services" id="services">
+    <div class="heading">
+        <p class="eyebrow">02 / WHAT WE DO</p>
+        <h2>Complete property care.<br><span>One trusted team.</span></h2>
+        <p>
+            A selection of property maintenance services
+            presented in this fictional business concept.
+        </p>
+    </div>
+
+    <div class="service-grid">
+        <div class="service">
+            <span>01 / MAINTENANCE</span>
+            <h3>Property Repairs</h3>
+            <p>General property repair and maintenance services.</p>
+        </div>
+
+        <div class="service">
+            <span>02 / EXTERIOR</span>
+            <h3>Garden Care</h3>
+            <p>Exterior upkeep and garden maintenance concepts.</p>
+        </div>
+
+        <div class="service">
+            <span>03 / INTERIOR</span>
+            <h3>Interior Care</h3>
+            <p>Professional interior improvement and care services.</p>
+        </div>
+    </div>
+</section>
+
+<section class="projects" id="projects">
+    <div class="heading">
+        <p class="eyebrow">03 / OUR WORK</p>
+        <h2>Quality in every<br><span>detail.</span></h2>
+        <p>
+            Example property photography for this
+            fictional business demonstration.
+        </p>
+    </div>
+
+    <div class="project-grid">
+        <div class="project"><h3>Modern Living</h3></div>
+        <div class="project"><h3>Elegant Spaces</h3></div>
+        <div class="project"><h3>Beautiful Homes</h3></div>
+    </div>
+</section>
+
+<section class="testimonials">
+    <p class="eyebrow">04 / OUR APPROACH</p>
+    <div class="quote">
+        "Professional care, thoughtful details
+        and quality you can appreciate."
+    </div>
+    <p class="quote-author">
+        ELITE PROPERTY CARE — DEMONSTRATION CONCEPT
+    </p>
+</section>
+
+<section class="contact" id="contact">
+    <p class="eyebrow">05 / GET IN TOUCH</p>
+    <h2>Let's discuss<br><span>your property.</span></h2>
+    <p>
+        Have a question about our demonstration services?
+        Complete the sample enquiry form below.
+    </p>
+
+    <form id="contact-form">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <select required>
+            <option value="">Select a Service</option>
+            <option>Property Repairs</option>
+            <option>Garden Care</option>
+            <option>Interior Care</option>
+        </select>
+        <textarea placeholder="Tell us about your enquiry" required></textarea>
+        <button type="submit" class="button">SEND ENQUIRY ↗</button>
+        <p id="message"></p>
+    </form>
+</section>
+
+</main>
+
+<footer>
+    <span>ELITE PROPERTY CARE</span>
+    <span>FICTIONAL WEBSITE DEMONSTRATION</span>
+    <span>CREATED BY NOVA® DIGITAL STUDIO</span>
+</footer>
+
+<script>
+const menu = document.getElementById("menu");
+const navigation = document.getElementById("navigation");
+
+menu.addEventListener("click", () => {
+    navigation.classList.toggle("active");
+});
+
+document.querySelectorAll("#navigation a").forEach(link => {
+    link.addEventListener("click", () => {
+        navigation.classList.remove("active");
+    });
+});
+
+document.getElementById("contact-form").addEventListener("submit", function(event) {
+    event.preventDefault();
+    document.getElementById("message").textContent =
+        "Thank you! Your demo enquiry has been received.";
+    this.reset();
+});
+</script>
+
+</body>
+</html>
+
