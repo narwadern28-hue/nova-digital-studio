@@ -33,3 +33,47 @@ revealElements.forEach(element => {
     element.classList.add("reveal");
     observer.observe(element);
 });
+
+// NOVA Formspree Contact Form
+const contactForm = document.querySelector(".contact-form");
+
+if (contactForm) {
+    contactForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const submitButton = contactForm.querySelector('button[type="submit"]');
+        const originalButtonText = submitButton.textContent;
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Sending...";
+
+        try {
+            const response = await fetch(contactForm.action, {
+                method: "POST",
+                body: new FormData(contactForm),
+                headers: {
+                    Accept: "application/json"
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error("Submission failed");
+            }
+
+            contactForm.innerHTML = `
+                <div class="success-message">
+                    <div class="success-icon">✓</div>
+                    <h2>Thank You!</h2>
+                    <p>Your enquiry has been received.</p>
+                    <p>Our team will review your message and get back to you soon.</p>
+                    <span>NOVA · CREATIVE THINKING. DIGITAL EXCELLENCE.</span>
+                </div>
+            `;
+
+        } catch (error) {
+            submitButton.disabled = false;
+            submitButton.textContent = originalButtonText;
+            alert("Something went wrong. Please try again.");
+        }
+    });
+}
