@@ -121,12 +121,8 @@ a {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background:
-        linear-gradient(90deg, rgba(14,14,12,0.94) 0%, rgba(14,14,12,0.78) 55%, rgba(14,14,12,0.62) 100%),
-        url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=85');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+    overflow: hidden;
+    background: linear-gradient(135deg, #10100e, #211d16, #10100e);
 }
 
 .hero-content {
@@ -277,21 +273,26 @@ section h2 {
 
 .service-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    border-top: 1px solid var(--line);
-    border-left: 1px solid var(--line);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    border: none;
 }
 
 .service-card {
     padding: 40px;
-    min-height: 240px;
-    border-right: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    transition: background 0.4s, transform 0.4s;
+    min-height: 260px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: linear-gradient(145deg, #1d1c17, #121210);
+    transition: all 0.35s ease;
+    position: relative;
+    overflow: hidden;
 }
 
 .service-card:hover {
-    background: var(--dark);
+    background: linear-gradient(145deg, #29251c, #171612);
+    border-color: var(--gold);
+    box-shadow: 0 18px 40px rgba(201, 169, 110, 0.16);
 }
 
 .service-card > span {
@@ -426,9 +427,12 @@ footer > span {
     font-size: 10px;
 }
 
-@keyframes rotate {
-    to {
-        transform: rotate(360deg);
+@keyframes heroGlow {
+    0% {
+        background-position: 0% 50%;
+    }
+    100% {
+        background-position: 100% 50%;
     }
 }
 
@@ -738,4 +742,118 @@ footer > span {
         opacity: 1;
         transform: translateY(0);
     }
+}
+
+/* NOVA Service Detail Pages */
+.service-detail {
+    padding: 120px 10%;
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    border-bottom: 1px solid var(--line);
+}
+
+.service-detail h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.15;
+    margin: 25px 0;
+}
+
+.service-detail h1 span,
+.service-detail-content h2 {
+    color: var(--gold);
+}
+
+.service-detail > p:not(.eyebrow) {
+    max-width: 680px;
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 35px;
+}
+
+.service-detail-content {
+    padding: 100px 10%;
+    border-bottom: 1px solid var(--line);
+}
+
+.service-detail-content h2,
+.service-detail-cta h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 48px);
+    margin: 20px 0 45px;
+}
+
+.service-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.service-detail-grid article {
+    padding: 35px;
+    background: var(--dark);
+    border: 1px solid var(--line);
+}
+
+.service-detail-grid h3 {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.service-detail-grid p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.service-detail-cta {
+    padding: 100px 10%;
+    text-align: center;
+}
+
+.service-detail-cta h2 {
+    max-width: 750px;
+    margin: 20px auto 35px;
+}
+
+@media (max-width: 600px) {
+    .service-detail {
+        padding: 85px 7%;
+    }
+
+    .service-detail-content,
+    .service-detail-cta {
+        padding: 70px 7%;
+    }
+
+    .service-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-detail-grid article {
+        padding: 25px;
+    }
+}
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+        circle 220px at var(--mouse-x, 75%) var(--mouse-y, 45%),
+        rgba(201, 169, 110, 0.28),
+        transparent 75%
+    );
+    z-index: 0;
+}
+
+.hero-content,
+.hero-side,
+.hero-bottom {
+    position: relative;
+    z-index: 1;
 }

@@ -34,6 +34,21 @@ revealElements.forEach(element => {
     observer.observe(element);
 });
 
+// Hero glow follows the pointer
+const hero = document.querySelector(".hero");
+
+if (hero) {
+    document.addEventListener("pointermove", (event) => {
+        const rect = hero.getBoundingClientRect();
+
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        hero.style.setProperty("--mouse-x", `${x}px`);
+        hero.style.setProperty("--mouse-y", `${y}px`);
+    });
+}
+
 // NOVA Formspree Contact Form
 const contactForm = document.querySelector(".contact-form");
 
