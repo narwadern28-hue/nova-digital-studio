@@ -7,8 +7,6 @@
 <title>ELITE PROPERTY CARE | Property Maintenance</title>
 <meta name="description" content="Professional property maintenance and care services.">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap');
-
 :root {
     --black:#171916;
     --cream:#f6f4ee;
@@ -86,7 +84,7 @@ nav a:hover {
     color:white;
     background:
     linear-gradient(90deg,rgba(15,18,15,.9),rgba(15,18,15,.25)),
-    url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c');
+    url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=70');
     background-size:cover;
     background-position:center;
 }
@@ -207,7 +205,7 @@ section {
 
 .about-image {
     min-height:390px;
-    background:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c');
+    background:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=70');
     background-size:cover;
     background-position:center;
 }
@@ -241,15 +239,15 @@ section {
 }
 
 .project:nth-child(1) {
-    background-image:url('https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea');
+    background-image:url('https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1600&q=70');
 }
 
 .project:nth-child(2) {
-    background-image:url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d');
+    background-image:url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1600&q=70');
 }
 
 .project:nth-child(3) {
-    background-image:url('https://images.unsplash.com/photo-1600573472591-ee6b68d14c68');
+    background-image:url('https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?auto=format&fit=crop&w=1600&q=70');
 }
 
 .project h3 {
@@ -375,7 +373,20 @@ footer {
         min-height:280px;
     }
 }
+
+/* elite-reveal */
+@keyframes eliteRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero h1,.hero p,.hero a{animation:eliteRise .8s ease backwards}
+.hero p{animation-delay:.15s}
+.hero a{animation-delay:.3s}
+.js section:not(.hero){opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.js section:not(.hero).in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js section:not(.hero){opacity:1;transform:none}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 
 <body>
@@ -540,6 +551,10 @@ document.getElementById("contact-form").addEventListener("submit", function(even
 });
 </script>
 
+<script>
+var secs=document.querySelectorAll("section:not(.hero)");
+if("IntersectionObserver" in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}})},{threshold:.08});secs.forEach(function(x){o.observe(x)})}else{secs.forEach(function(x){x.classList.add("in")})}
+</script>
 </body>
 </html>
 
