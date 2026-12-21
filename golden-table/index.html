@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 
@@ -39,13 +40,13 @@
         </div>
     </div>
     <div class="hero-image">
-        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200" alt="Beautifully presented restaurant dining experience">
+        <img fetchpriority="high" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=70&auto=format" alt="Beautifully presented restaurant dining experience">
     </div>
 </section>
 
 <section class="about" id="about">
     <div class="about-image">
-        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1000" alt="Warm and welcoming restaurant interior">
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1000&q=70&auto=format" alt="Warm and welcoming restaurant interior">
     </div>
     <div class="about-content">
         <p class="eyebrow">A LITTLE ABOUT US</p>
@@ -62,7 +63,7 @@
 
     <div class="menu-grid">
         <article class="menu-card">
-            <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=700" alt="Fresh pasta dish">
+            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=700&q=70&auto=format" alt="Fresh pasta dish">
             <div class="menu-info">
                 <h3>Garden Herb Pasta</h3>
                 <p>Fresh pasta, aromatic herbs and a rich signature sauce.</p>
@@ -71,7 +72,7 @@
         </article>
 
         <article class="menu-card">
-            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700" alt="Fresh colourful salad">
+            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700&q=70&auto=format" alt="Fresh colourful salad">
             <div class="menu-info">
                 <h3>Harvest Garden Salad</h3>
                 <p>Seasonal vegetables, crisp greens and house dressing.</p>
@@ -80,7 +81,7 @@
         </article>
 
         <article class="menu-card">
-            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700" alt="Freshly prepared pizza">
+            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700&q=70&auto=format" alt="Freshly prepared pizza">
             <div class="menu-info">
                 <h3>Golden Stone Pizza</h3>
                 <p>Golden crust, fresh toppings and melted cheese.</p>
@@ -89,7 +90,7 @@
         </article>
 
         <article class="menu-card">
-            <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=700" alt="Restaurant main course">
+            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=700&q=70&auto=format" alt="Restaurant main course">
             <div class="menu-info">
                 <h3>Chef's Special Plate</h3>
                 <p>A seasonal creation inspired by fresh ingredients.</p>
@@ -98,7 +99,7 @@
         </article>
 
         <article class="menu-card">
-            <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=700" alt="Fresh dessert">
+            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=700&q=70&auto=format" alt="Fresh dessert">
             <div class="menu-info">
                 <h3>Berry Dream</h3>
                 <p>A delicate dessert with fresh seasonal berries.</p>
@@ -107,7 +108,7 @@
         </article>
 
         <article class="menu-card">
-            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700" alt="Chocolate cake dessert">
+            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700&q=70&auto=format" alt="Chocolate cake dessert">
             <div class="menu-info">
                 <h3>Chocolate Indulgence</h3>
                 <p>Rich chocolate dessert for a sweet finish.</p>
@@ -122,9 +123,9 @@
     <p class="eyebrow">THE GOLDEN TABLE EXPERIENCE</p>
     <h2>Moments Around <span>the Table</span></h2>
     <div class="gallery-grid">
-        <img src="https://images.unsplash.com/photo-1515003197210-e0cd7184f8b5?w=800" alt="Beautifully served meal">
-        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800" alt="Restaurant dining atmosphere">
-        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800" alt="Freshly prepared food">
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=70&auto=format" alt="Beautifully served meal">
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=70&auto=format" alt="Restaurant dining atmosphere">
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=70&auto=format" alt="Freshly prepared food">
     </div>
 </section>
 
@@ -159,5 +160,9 @@
 </footer>
 
 <script src="script.js"></script>
+<script>
+var secs=document.querySelectorAll("section:not(.hero)");
+if("IntersectionObserver" in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}})},{threshold:.08});secs.forEach(function(x){o.observe(x)})}else{secs.forEach(function(x){x.classList.add("in")})}
+</script>
 </body>
 </html>
