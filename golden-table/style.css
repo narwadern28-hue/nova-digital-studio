@@ -449,10 +449,10 @@ footer p {
 
 /* golden-reveal */
 @keyframes goldenRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.hero h1,.hero-content>p,.hero-actions,.hero-image img{animation:goldenRise .8s ease backwards}
-.hero-content>p{animation-delay:.12s}
-.hero-actions{animation-delay:.25s}
-.hero-image img{animation-delay:.2s}
-.js section:not(.hero){opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.hero h1,.hero-content>p,.hero-actions,.hero-image img{animation:goldenRise 1.4s cubic-bezier(.22,.61,.36,1) backwards}
+.hero-content>p{animation-delay:.4s}
+.hero-actions{animation-delay:.8s}
+.hero-image img{animation-delay:.55s}
+.js section:not(.hero){opacity:0;transform:translateY(22px);transition:opacity 1.3s ease,transform 1.3s cubic-bezier(.22,.61,.36,1)}
 .js section:not(.hero).in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js section:not(.hero){opacity:1;transform:none}}
