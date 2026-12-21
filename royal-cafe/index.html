@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 
@@ -37,13 +38,13 @@
         </div>
     </div>
     <div class="hero-image">
-        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1200" alt="Freshly brewed coffee in a warm cafe">
+        <img fetchpriority="high" src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1200&q=70&auto=format" alt="Freshly brewed coffee in a warm cafe">
     </div>
 </section>
 
 <section class="story" id="story">
     <div class="story-image">
-        <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1000" alt="Cosy coffee shop interior">
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1000&q=70&auto=format" alt="Cosy coffee shop interior">
     </div>
     <div class="story-content">
         <p class="eyebrow">THE ROYAL CAFE EXPERIENCE</p>
@@ -62,7 +63,7 @@
     <div class="menu-grid">
 
         <article class="menu-card">
-            <img src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=700" alt="Espresso coffee">
+            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=700&q=70&auto=format" alt="Espresso coffee">
             <div class="menu-info">
                 <h3>Classic Espresso</h3>
                 <p>Rich, balanced and beautifully simple.</p>
@@ -71,7 +72,7 @@
         </article>
 
         <article class="menu-card">
-            <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?w=700" alt="Cappuccino coffee">
+            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1534778101976-62847782c213?w=700&q=70&auto=format" alt="Cappuccino coffee">
             <div class="menu-info">
                 <h3>Royal Cappuccino</h3>
                 <p>Espresso with silky steamed milk and foam.</p>
@@ -80,7 +81,7 @@
         </article>
 
         <article class="menu-card">
-            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=700" alt="Iced coffee">
+            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=700&q=70&auto=format" alt="Iced coffee">
             <div class="menu-info">
                 <h3>Iced Coffee</h3>
                 <p>A refreshing coffee favourite served chilled.</p>
@@ -89,7 +90,7 @@
         </article>
 
         <article class="menu-card">
-            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=700" alt="Fresh croissant">
+            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=700&q=70&auto=format" alt="Fresh croissant">
             <div class="menu-info">
                 <h3>Butter Croissant</h3>
                 <p>Flaky, golden and freshly baked.</p>
@@ -98,7 +99,7 @@
         </article>
 
         <article class="menu-card">
-            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=700" alt="Fresh bakery bread">
+            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=700&q=70&auto=format" alt="Fresh bakery bread">
             <div class="menu-info">
                 <h3>Fresh Bakery Treat</h3>
                 <p>A delicious selection of baked favourites.</p>
@@ -107,7 +108,7 @@
         </article>
 
         <article class="menu-card">
-            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700" alt="Chocolate cake">
+            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700&q=70&auto=format" alt="Chocolate cake">
             <div class="menu-info">
                 <h3>Chocolate Cake</h3>
                 <p>A rich and indulgent afternoon treat.</p>
@@ -123,9 +124,9 @@
     <p class="eyebrow">A PLACE FOR GOOD MOMENTS</p>
     <h2>Inside <span>Royal Cafe</span></h2>
     <div class="gallery-grid">
-        <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800" alt="Welcoming cafe interior">
-        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800" alt="Coffee being prepared">
-        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800" alt="Beautiful cafe seating">
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&q=70&auto=format" alt="Welcoming cafe interior">
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=70&auto=format" alt="Coffee being prepared">
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=70&auto=format" alt="Beautiful cafe seating">
     </div>
 </section>
 
@@ -160,5 +161,9 @@
 </footer>
 
 <script src="script.js"></script>
+<script>
+var secs=document.querySelectorAll("section:not(.hero)");
+if("IntersectionObserver" in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}})},{threshold:.08});secs.forEach(function(x){o.observe(x)})}else{secs.forEach(function(x){x.classList.add("in")})}
+</script>
 </body>
 </html>
