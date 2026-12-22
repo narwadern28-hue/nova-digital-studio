@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maison | Modern French restaurant, London</title>
 <meta name="description" content="Modern French cooking and a seven-course tasting menu in the heart of London. Reserve a table.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23241015'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23c99a70' font-family='Georgia,serif'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="image" href="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=70&auto=format" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -82,7 +83,6 @@ footer{background:var(--wine);color:#b9a79d;padding:26px 0;font-size:.92rem}
 @media(max-width:820px){
 .split,.cards,.mcols,.quotes,.book .wrap,.facts ul{grid-template-columns:1fr}
 .gal{grid-template-columns:1fr 1fr}
-nav a:not(.btn){display:none}
 .hero{min-height:auto}
 section{padding:60px 0}
 }
@@ -159,7 +159,6 @@ footer{padding:32px 0;font-size:.8rem;letter-spacing:.04em}
 @media(max-width:900px){
  header .wrap{padding-top:20px;padding-bottom:20px}
  nav{gap:12px}
- nav a:not(.btn){display:none}
  .hero{min-height:790px;min-height:90svh;padding-top:150px}
  .hero h1{font-size:clamp(3.7rem,12vw,6.2rem)}
  .split,.private .split{grid-template-columns:1fr 1fr;gap:36px}
@@ -198,13 +197,29 @@ footer{padding:32px 0;font-size:.8rem;letter-spacing:.04em}
  .hours li{gap:12px;font-size:.88rem}
 }
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
-.nav-toggle{display:none;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55);padding:11px 15px;font:500 .72rem "Jost",sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}@media(max-width:900px){header .wrap{position:relative}.nav-toggle{display:block}nav{display:none;position:absolute;right:22px;top:76px;min-width:190px;padding:18px;background:#2b1015;border:1px solid rgba(201,154,112,.45);flex-direction:column;align-items:stretch;gap:14px}nav.open{display:flex}nav a:not(.btn){display:block}}
+.nav-toggle{display:none;width:44px;height:44px;padding:0 10px;background:transparent;border:1px solid rgba(255,255,255,.55);cursor:pointer}
+.nav-toggle span,.nav-toggle span::before,.nav-toggle span::after{display:block;height:2px;background:#fff;transition:transform .25s}
+.nav-toggle span{position:relative}
+.nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0;right:0}
+.nav-toggle span::before{transform:translateY(-7px)}
+.nav-toggle span::after{transform:translateY(7px)}
+.nav-toggle[aria-expanded="true"] span{background:transparent}
+.nav-toggle[aria-expanded="true"] span::before{transform:rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span::after{transform:rotate(-45deg)}
+@media(max-width:900px){header .wrap{position:relative}.js .nav-toggle{display:block}.js nav{display:none;position:absolute;right:22px;top:76px;min-width:220px;padding:18px;background:#2b1015;border:1px solid rgba(201,154,112,.45);flex-direction:column;align-items:stretch;gap:14px}.js nav.open{display:flex}nav{flex-wrap:wrap;justify-content:flex-end}nav .btn{text-align:center}}
+/* accessibility */
+.eyebrow,.price{color:#8a5230}
+.menu .eyebrow,.book .eyebrow{color:var(--copper)}
+.skip{position:absolute;left:-999px;top:8px;z-index:20;background:#fff;color:#000;padding:8px 14px}
+.skip:focus{left:8px}
+.msg{min-height:1.75em;font-weight:500}
 </style>
 </head>
 <body>
+<a class="skip" href="#top">Skip to content</a>
 <header><div class="wrap">
 <a class="logo" href="#top">MAISON</a>
-<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav id="site-nav"><a href="#story">Our story</a><a href="#menu">Menu</a><a href="#private">Private dining</a><a href="#reviews">Reviews</a><a class="btn" href="#reserve">Reserve</a></nav>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button><nav id="site-nav" aria-label="Main"><a href="#story">Our story</a><a href="#menu">Menu</a><a href="#private">Private dining</a><a href="#reviews">Reviews</a><a class="btn" href="#reserve">Reserve</a></nav>
 </div></header>
 
 <main id="top">
@@ -286,42 +301,82 @@ footer{padding:32px 0;font-size:.8rem;letter-spacing:.04em}
 <ul><li>Birthdays, anniversaries and team dinners</li><li>Set menus from £65 per person</li><li>Dietary needs handled in advance</li></ul>
 <a class="btn" href="#reserve">Ask about private dining</a>
 </div>
-<img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=70&auto=format" alt="Elegant private dining room" loading="lazy" decoding="async" style="width:100%;aspect-ratio:4/3;object-fit:cover">
+<img src="https://images.unsplash.com/photo-1562050344-f7ad946cee35?w=900&q=70&auto=format" alt="Long dining table set with white plates, candles and glass bottles" loading="lazy" decoding="async" style="width:100%;aspect-ratio:4/3;object-fit:cover">
 </div></section>
 
 <section class="book" id="reserve"><div class="wrap">
 <div>
 <p class="eyebrow">07 / Reserve</p>
 <h2>Reserve your table.</h2>
-<p>Fill in the form and it opens WhatsApp with your request ready to send. We reply within a few hours.</p>
+<p>This booking form is a demo. Enquiries are not submitted and no table is reserved.</p>
 <ul class="hours"><li><span>Tuesday to Thursday</span><span>17:30 to 22:30</span></li><li><span>Friday and Saturday</span><span>12:00 to 23:00</span></li><li><span>Sunday</span><span>12:00 to 20:00</span></li><li><span>Monday</span><span>Closed</span></li></ul>
 <p style="margin-top:18px">14 Example Street, London W1</p>
 </div>
 <form id="f">
-<div><label for="n">Your name</label><input id="n" required></div>
+<div><label for="n">Your name</label><input id="n" autocomplete="name" required></div>
 <div><label for="d">Date</label><input id="d" type="date" required></div>
-<div><label for="t">Time</label><select id="t"><option>18:00</option><option>19:00</option><option>20:00</option><option>21:00</option></select></div>
-<div><label for="g">Guests</label><input id="g" type="number" min="1" max="24" value="2"></div>
+<div><label for="t">Time</label><select id="t" required><option>18:00</option><option>19:00</option><option>20:00</option><option>21:00</option></select></div>
+<div><label for="g">Guests</label><input id="g" type="number" min="1" max="24" value="2" required></div>
 <div><label for="m">Notes or dietary needs</label><textarea id="m"></textarea></div>
-<button class="btn" type="submit">Request on WhatsApp</button>
+<p class="msg" id="msg" role="status"></p>
+<button class="btn" type="submit">Test demo enquiry</button>
 </form>
 </div></section>
 </main>
 
-<footer><div class="wrap">Maison is a concept design for demonstration. The name, address, prices, reviews and phone number are placeholders.</div></footer>
+<footer><div class="wrap">Maison is a concept design for demonstration. The name, address, prices and reviews are placeholders.</div></footer>
 
 <script>
 var secs=document.querySelectorAll("section:not(.hero)");
 secs.forEach(function(x){x.classList.add("reveal")});
 if("IntersectionObserver" in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}})},{threshold:.08});secs.forEach(function(x){o.observe(x)})}else{secs.forEach(function(x){x.classList.add("in")})}
+// Mobile menu
 var toggle=document.querySelector(".nav-toggle"),nav=document.getElementById("site-nav");
-toggle.addEventListener("click",function(){var open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open))});
-nav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){nav.classList.remove("open");toggle.setAttribute("aria-expanded","false")})});
-document.getElementById("f").addEventListener("submit",function(e){
+function setMenu(open){nav.classList.toggle("open",open);toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Close menu":"Open menu")}
+toggle.addEventListener("click",function(){setMenu(!nav.classList.contains("open"))});
+nav.addEventListener("click",function(e){if(e.target.closest("a"))setMenu(false)});
+document.addEventListener("click",function(e){if(!nav.contains(e.target)&&!toggle.contains(e.target))setMenu(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&nav.classList.contains("open")){setMenu(false);toggle.focus()}});
+window.addEventListener("resize",function(){if(window.innerWidth>900)setMenu(false)});
+
+// Booking. Add the restaurant's own WhatsApp number here: digits only, with country code.
+var WHATSAPP_NUMBER="";
+var $=function(i){return document.getElementById(i)};
+function londonNow(){
+var p={};
+new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+return{date:p.year+"-"+p.month+"-"+p.day,time:p.hour+":"+p.minute};
+}
+function checkBooking(){
+var d=$("d"),t=$("t"),now=londonNow(),open=[],err="";
+d.min=now.date;
+var day=d.value?new Date(d.value+"T00:00:00Z").getUTCDay():null;
+Array.prototype.forEach.call(t.options,function(o){
+var off=(day===0&&o.value>"20:00")||(d.value===now.date&&o.value<=now.time);
+o.disabled=o.hidden=off;
+if(!off)open.push(o);
+});
+if(!open.length)t.selectedIndex=-1;
+else if(t.selectedIndex<0||t.options[t.selectedIndex].disabled)open[0].selected=true;
+if(d.value&&d.value<now.date)err="Please choose today or a later date.";
+else if(day===1)err="We are closed on Mondays. Please choose another day.";
+else if(d.value&&!open.length)err="No booking times are left today. Please choose another day.";
+d.setCustomValidity(err);
+$("msg").textContent=err;
+return !err;
+}
+["input","change"].forEach(function(n){$("d").addEventListener(n,checkBooking)});
+$("n").addEventListener("input",function(){$("n").setCustomValidity("")});
+checkBooking();
+$("f").addEventListener("submit",function(e){
 e.preventDefault();
-var v=function(i){return document.getElementById(i).value.trim()};
-var t="Hello, I would like to reserve a table.\nName: "+v("n")+"\nDate: "+v("d")+"\nTime: "+v("t")+"\nGuests: "+v("g")+"\nNotes: "+v("m");
-window.open("https://wa.me/447000000000?text="+encodeURIComponent(t),"_blank");
+checkBooking();
+$("n").setCustomValidity($("n").value.trim()?"":"Please enter your name.");
+if(!$("f").reportValidity())return;
+if(!WHATSAPP_NUMBER){$("msg").textContent="This is a demo. Your enquiry was not submitted and no table is reserved.";return}
+var v=function(i){return $(i).value.trim()};
+var text="Hello, I would like to reserve a table.\nName: "+v("n")+"\nDate: "+v("d")+"\nTime: "+v("t")+"\nGuests: "+v("g")+"\nNotes: "+v("m");
+window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(text),"_blank","noopener");
 });
 </script>
 </body>
